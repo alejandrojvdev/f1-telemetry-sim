@@ -1,37 +1,44 @@
-# F1 Telemetry & Sensor Simulation Platform
+# F1 telemetry simulator
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Protocol](https://img.shields.io/badge/Protocol-CAN%20Bus-orange)
-![Status](https://img.shields.io/badge/Status-Development-green)
+Follow a simulated car through acceleration and braking. Five virtual sensors publish CAN frames, and a live dashboard plots speed, engine RPM, brake temperature and tyre pressure.
 
-## 🏎️ Overview
+![Two minutes of simulated speed, engine RPM and brake temperature. Peak sampled speed is 300.7 km/h.](docs/telemetry.svg)
 
-This project simulates a High-Performance Compute environment for motorsport telemetry. It models the physical behavior of a Formula 1 car, generates realistic sensor data, transmits it via a virtual **CAN Bus** network, and visualizes it in real-time.
+The chart uses the actual output of [sample.py](sample.py), sampled twice a second. The driving model is illustrative. Its temperatures and forces have not been calibrated against real race data.
 
-The goal is to replicate the data pipeline found in professional racing series (F1, WEC, GT3) without requiring physical hardware, serving as a testbed for anomaly detection algorithms and strategy analysis.
+## Try it offline
 
-## 🚀 Features
+From the repository root, run these commands with Python 3.10 or later. This path uses only the standard library.
 
-- **Advanced Physics Model:** Simulates thermal dynamics (brakes/tyres), rpm, gear ratios, and G-forces based on virtual track inputs.
-- **CAN Bus Emulation:** Uses `python-can` to packetize data into binary frames, simulating the actual ECU-to-Telemetry communication protocol.
-- **Real-time Dashboard:** Interactive visualization using Streamlit/Dash to monitor vehicle health.
-- **Anomaly Detection:** Logic layers to detect punctures, brake overheating, and sensor failures.
+```bash
+python sample.py > telemetry.csv
+python -m unittest discover -s tests -v
+```
 
-## 🛠️ Architecture
+The CSV contains 240 observations over two simulated minutes. It includes front-left tyre temperature as well as the four dashboard signals. The tests cover the driving loop, sensor mapping and binary encoding without a network connection.
 
-The system follows a Producer-Consumer pattern decoupled by a Virtual Network Interface:
+## Run the live dashboard
 
-1.  **Physics Core (Producer):** Calculates state vectors (Velocity, Temp, Pressure) using rigid body dynamics and thermodynamics.
-2.  **Virtual ECU:** Converts physical values into Byte Arrays (Hex) and broadcasts them to a virtual CAN interface (`vcan0`).
-3.  **Telemetry Node (Consumer):** Listens to the bus, decodes the binary frames, and pipes data to the analytics engine.
+Install the [dependencies](requirements.txt) in a virtual environment. Start both processes from the repository root in separate terminals using the same environment.
 
-## 📂 Project Structure
+```bash
+python -m pip install -r requirements.txt
+python -m src.main_simulation
+```
 
-```text
-├── config/          # Sensor IDs (CAN arbitration) and track parameters
-├── src/
-│   ├── simulation/  # Physics engine (Math & Logic)
-│   ├── hardware/    # Virtual CAN Bus interface & Packet encoding
-│   ├── telemetry/   # Data decoding & Anomaly analysis
-│   └── dashboard/   # Real-time UI implementation
-└── tests/           # Unit tests for physics and encoding logic
+```bash
+python -m src.dashboard.app
+```
+
+Open [localhost:8050](http://127.0.0.1:8050). The simulator targets 20 updates per second and the dashboard polls every 150 ms. Both processes use the same UDP multicast channel. If the charts remain at zero, check that the simulator is sending and the receiver connected. The offline sample also works on networks without multicast support.
+
+## How it works
+
+| Stage | Implementation |
+| --- | --- |
+| Vehicle model | [Physics loop](src/simulation/f1_physics.py) updates speed, gearing, braking and tyre state. |
+| Encoding | [Virtual sensors](src/hardware/sensor.py) pack numbers using the IDs and formats in [sensors.json](config/sensors.json). |
+| Transport | [CAN interface](src/hardware/can_interface.py) sends virtual frames over UDP multicast. |
+| Display | [Receiver](src/telemetry/receiver.py) buffers the decoded signals for the [Dash application](src/dashboard/app.py). |
+
+The display aligns the latest samples by buffer length. Frame-level synchronization, anomaly detection and lap replay are future work.

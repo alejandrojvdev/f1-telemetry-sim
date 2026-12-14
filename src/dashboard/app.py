@@ -137,9 +137,9 @@ def update_dashboard(n):
 
     fig_speed = create_trace_figure(df, 'speed', "VELOCITY (km/h)", '#00ff00', [0, 360])
     fig_rpm = create_trace_figure(df, 'rpm', "ENGINE (RPM)", '#ffffff', [0, 13500])
-    fig_brake = create_trace_figure(df, 'brake_temp_fl', "BRAKE TEMP (°C)", '#ffaa00', [0, 1000])
+    fig_brake = create_trace_figure(df, 'brake_temp_fl', "BRAKE TEMP (°C)", '#ffaa00', [0, 1800])
     # Ajuste fino para ver mejor la variación de presión
-    fig_tyre = create_trace_figure(df, 'tyre_pressure_fl', "TYRE PRESS (PSI)", '#00aaff', [20, 35])
+    fig_tyre = create_trace_figure(df, 'tyre_pressure_fl', "TYRE PRESS (PSI)", '#00aaff', [15, 40])
 
     return (
         f"{s}", fig_speed,

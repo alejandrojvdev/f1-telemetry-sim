@@ -35,7 +35,7 @@ class TelemetryReceiver:
 
     def connect(self):
         try:
-            self.bus = can.interface.Bus(channel=self.channel, bustype=self.bustype)
+            self.bus = can.interface.Bus(channel=self.channel, interface=self.bustype)
             print(f"✅ [Telemetry] Connected to {self.channel}")
         except Exception as e:
             print(f"❌ [Telemetry] Connection Failed: {e}")

@@ -1,6 +1,5 @@
 import math
 import random
-import numpy as np
 
 class F1CarPhysics:
     def __init__(self):
