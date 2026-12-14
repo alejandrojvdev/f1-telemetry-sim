@@ -10,7 +10,7 @@ from src.hardware.sensor import VirtualSensor
 from src.simulation.f1_physics import F1CarPhysics
 
 def main():
-    print("--- 🏎️ F1 SIMULATOR ENGINE STARTING ---")
+    print("--- F1 SIMULATOR ENGINE STARTING ---")
     
     # 1. Initialize Hardware (CAN Bus)
     try:

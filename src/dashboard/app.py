@@ -30,7 +30,7 @@ app.layout = html.Div(style={'padding': '20px', 'maxWidth': '100%', 'overflowX':
     
     # TITULO
     dbc.Row([
-        dbc.Col(html.H2("🏎️ F1 TELEMETRY CONTROL", style={'color': '#ff3838', 'fontWeight': 'bold'}), width=8),
+        dbc.Col(html.H2("F1 TELEMETRY CONTROL", style={'color': '#ff3838', 'fontWeight': 'bold'}), width=8),
         dbc.Col(html.H5("VIRTUAL_SILVERSTONE | LIVE", style={'textAlign': 'right', 'color': '#666', 'marginTop': '10px'}), width=4),
     ], style={'marginBottom': '10px'}),
     
@@ -149,5 +149,5 @@ def update_dashboard(n):
     )
 
 if __name__ == '__main__':
-    print("🚀 Telemetry Server running...")
+    print("Telemetry Server running...")
     app.run(debug=False, port=8050)

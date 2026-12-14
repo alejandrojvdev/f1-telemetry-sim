@@ -30,6 +30,8 @@ python -m src.main_simulation
 python -m src.dashboard.app
 ```
 
+With dependencies installed, the same test command also checks the entire sensor-to-chart path over an in-memory CAN bus. This test requires no network traffic.
+
 Open [localhost:8050](http://127.0.0.1:8050). The simulator targets 20 updates per second and the dashboard polls every 150 ms. Both processes use the same UDP multicast channel. If the charts remain at zero, check that the simulator is sending and the receiver connected. The offline sample also works on networks without multicast support.
 
 ## How it works

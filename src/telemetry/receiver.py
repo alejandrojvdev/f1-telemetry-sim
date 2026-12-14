@@ -36,9 +36,9 @@ class TelemetryReceiver:
     def connect(self):
         try:
             self.bus = can.interface.Bus(channel=self.channel, interface=self.bustype)
-            print(f"✅ [Telemetry] Connected to {self.channel}")
+            print(f"[Telemetry] Connected to {self.channel}")
         except Exception as e:
-            print(f"❌ [Telemetry] Connection Failed: {e}")
+            print(f"[Telemetry] Connection Failed: {e}")
 
     def fetch_latest_data(self):
         """
@@ -71,7 +71,7 @@ class TelemetryReceiver:
                         self.timestamps.append(time.time())
                         
                 except struct.error:
-                    print(f"⚠️ Error decoding ID {msg.arbitration_id}")
+                    print(f"Error decoding ID {msg.arbitration_id}")
 
     def get_dataframe(self):
         """
